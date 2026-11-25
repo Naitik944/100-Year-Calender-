@@ -1,12 +1,24 @@
-from datetime import date
-#datetime module is used to work with dates and times in Python. It provides classes for manipulating dates and times in both simple and complex ways.
+"""Interactive command-line interface for PyCalender."""
 
-def get_day_of_week(year, month, day):
+from pycalender import gdw, get_calendar as _get_calendar, is_leap_year
+
+
+def get_day_of_week(year: int, month: int, day: int) -> str:
     """Return the day of the week for a given date."""
-    return date(year, month, day).strftime("%A")
+    return gdw(year, month, day)
 
 
-def main():
+def get_leap(year: int) -> bool:
+    """Return True if the given year is a leap year, False otherwise."""
+    return is_leap_year(year)
+
+
+def get_calendar(year: int, month: int | None = None) -> str:
+    """Return the calendar for a year or a specific month."""
+    return _get_calendar(year, month)
+
+
+def main() -> None:
     print("=" * 40)
     print("       100 YEAR CALENDAR")
     print("          2001 - 2100")
@@ -34,6 +46,8 @@ def main():
             print("\n" + "-" * 40)
             print(f"Date: {day:02d}/{month:02d}/{year}")
             print(f"Day : {result}")
+            print(get_calendar(year, month))
+            print(f"Leap year: {get_leap(year)}")
             print("-" * 40)
 
             again = input("\nCheck another date? (y/n): ").lower()
